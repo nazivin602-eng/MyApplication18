@@ -88,14 +88,12 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
-        // Успешная регистрация
         Toast.makeText(this, "Регистрация успешна!", Toast.LENGTH_SHORT).show();
         startActivity(new Intent(this, HomeActivity.class));
         finish();
     }
 
     private void openPrivacyPolicy() {
-        // Открываем PDF или HTML с политикой конфиденциальности
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setData(Uri.parse("https://your-privacy-policy-url.com"));
         startActivity(intent);
