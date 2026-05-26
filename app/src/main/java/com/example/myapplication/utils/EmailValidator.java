@@ -4,7 +4,6 @@ import java.util.regex.Pattern;
 
 public class EmailValidator {
 
-    // Паттерн: имя и домен - только маленькие буквы и цифры, домен верхнего уровня >2 символов
     private static final String EMAIL_PATTERN = "^[a-z0-9]+@[a-z0-9]+\\.[a-z]{3,}$";
 
     public static boolean isValidEmail(String email) {

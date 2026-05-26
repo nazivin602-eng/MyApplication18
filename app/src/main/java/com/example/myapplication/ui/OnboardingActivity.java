@@ -46,7 +46,6 @@ public class OnboardingActivity extends AppCompatActivity {
 
     private void loadData() {
         OnboardingData data = new OnboardingData();
-        // Для ViewPager2 нужно получить все элементы
         items.add(new OnboardingItem(R.drawable.onboarding1, "Добро пожаловать", "Откройте для себя новые возможности"));
         items.add(new OnboardingItem(R.drawable.onboarding2, "Удобный интерфейс", "Интуитивно понятное управление"));
         items.add(new OnboardingItem(R.drawable.onboarding3, "Будьте в курсе", "Все новости в одном месте"));

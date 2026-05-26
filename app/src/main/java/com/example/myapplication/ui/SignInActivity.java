@@ -12,7 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.utils.EmailValidator;
-
+import android.widget.TextView;
 public class SignInActivity extends AppCompatActivity {
 
     private EditText emailInput;
@@ -34,6 +34,8 @@ public class SignInActivity extends AppCompatActivity {
         passwordInput = findViewById(R.id.password_input);
         showPasswordCheckbox = findViewById(R.id.show_password_checkbox);
         signInButton = findViewById(R.id.sign_in_button);
+        TextView forgotPasswordLink = findViewById(R.id.forgot_password_link);
+        TextView signUpLink = findViewById(R.id.sign_up_link);
     }
 
     private void setupListeners() {
@@ -45,8 +47,16 @@ public class SignInActivity extends AppCompatActivity {
             }
             passwordInput.setSelection(passwordInput.getText().length());
         });
-
         signInButton.setOnClickListener(v -> validateAndSignIn());
+        forgotPasswordLink.setOnClickListener(v -> {
+            startActivity(new Intent(this, ForgotPasswordActivity.class));
+        });
+
+        signUpLink.setOnClickListener(v -> {
+            startActivity(new Intent(this, SignUpActivity.class));
+        });
+        signInButton.setOnClickListener(v -> validateAndSignIn());
+
     }
 
     private void validateAndSignIn() {
@@ -71,7 +81,6 @@ public class SignInActivity extends AppCompatActivity {
             return;
         }
 
-        // Успешная авторизация
         Toast.makeText(this, "Вход выполнен успешно!", Toast.LENGTH_SHORT).show();
         startActivity(new Intent(this, HomeActivity.class));
         finish();
